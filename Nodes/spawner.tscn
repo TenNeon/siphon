@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ykhyqa6wjpgx"]
+
+[ext_resource type="Script" uid="uid://b0aex3aqjwu2f" path="res://Nodes/Spawner.cs" id="1_j2x4n"]
+[ext_resource type="PackedScene" uid="uid://ckevf4h67vs8j" path="res://Nodes/Box.tscn" id="2_npuyw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2de0k"]
+albedo_color = Color(0.99323994, 0.35483494, 1, 1)
+
+[node name="Spawner" type="Node3D" unique_id=848481385]
+script = ExtResource("1_j2x4n")
+BoxScene = ExtResource("2_npuyw")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1983724873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -10, 10)
+material = SubResource("StandardMaterial3D_2de0k")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." unique_id=738697630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -10, -10)
+material = SubResource("StandardMaterial3D_2de0k")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="." unique_id=382901037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -10, -10)
+material = SubResource("StandardMaterial3D_2de0k")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="." unique_id=845965135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -10, 10)
+material = SubResource("StandardMaterial3D_2de0k")
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="." unique_id=418386104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 9.789494, 10)
+material = SubResource("StandardMaterial3D_2de0k")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="." unique_id=11307245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 9.789494, -10)
+material = SubResource("StandardMaterial3D_2de0k")
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="." unique_id=246794387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 9.789494, -10)
+material = SubResource("StandardMaterial3D_2de0k")
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="." unique_id=17041834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 9.789494, 10)
+material = SubResource("StandardMaterial3D_2de0k")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1906744418]
+wait_time = 0.1
+autostart = true
+
+[node name="SpawnZone" type="CSGBox3D" parent="." unique_id=954559308]
+layers = 0
+size = Vector3(20, 20, 20)
+
+[connection signal="timeout" from="SpawnTimer" to="." method="OnSpawnTimerTimeout"]

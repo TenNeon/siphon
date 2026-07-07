@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ckevf4h67vs8j"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ru2m3"]
+rough = true
+bounce = 0.66
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ru2m3"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ru2m3"]
+
+[node name="Box" type="RigidBody3D" unique_id=2054384825]
+physics_material_override = SubResource("PhysicsMaterial_ru2m3")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=476101189]
+material = SubResource("StandardMaterial3D_ru2m3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1813363268]
+shape = SubResource("BoxShape3D_ru2m3")
+
+[node name="Box" type="Node3D" parent="." unique_id=1136013379]
