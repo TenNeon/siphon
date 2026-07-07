@@ -7,12 +7,13 @@ public partial class Player : CharacterBody3D
 {
     int _mainCameraIndex = 0;
 
-    float _lookSensitivity = 0.0001f;
+    float _lookSensitivity_horizontal = 0.00005f;
+    float _lookSensitivity_vertical = 0.0001f;
     Vector2 _rotationCommandAmount;
-    float _rollAcceleration = 0.25f;
-    Vector2 _linearAccelerationLeftRight = new Vector2 (2.0f, 2.0f );
-    Vector2 _linearAccelerationDownUp = new Vector2(2.0f, 2.0f);
-    Vector2 _linearAccelerationReverseForward = new Vector2(2.0f, 3.0f);
+    float _rollAcceleration = 0.15f;
+    Vector2 _linearAccelerationLeftRight = new Vector2 (0.5f, 0.5f );
+    Vector2 _linearAccelerationDownUp = new Vector2(0.5f, 0.5f);
+    Vector2 _linearAccelerationReverseForward = new Vector2(0.5f, 0.75f);
 
     Vector3 _angularVelocity = Vector3.Zero;
 
@@ -133,7 +134,7 @@ public partial class Player : CharacterBody3D
 
         // Move
         Velocity += Transform.Basis * direction;
-        Velocity = (Velocity.LengthSquared() < 0.001f) ? Vector3.Zero : 0.95f * Velocity;
+        Velocity = (Velocity.LengthSquared() < 0.001f) ? Vector3.Zero : 0.9f * Velocity;
         Velocity = Velocity.Clamp(-15, 15);
 
         PhysicsRotation((float)deltaTime, roll);
@@ -150,8 +151,8 @@ public partial class Player : CharacterBody3D
 
         float z_rotation = _rollAcceleration * roll * dt;
         _angularVelocity.Z -= z_rotation;
-        _angularVelocity.Y -= _lookSensitivity * _rotationCommandAmount.X;
-        _angularVelocity.X -= _lookSensitivity * _rotationCommandAmount.Y;
+        _angularVelocity.Y -= _lookSensitivity_horizontal * _rotationCommandAmount.X;
+        _angularVelocity.X -= _lookSensitivity_vertical * _rotationCommandAmount.Y;
 
         _rotationCommandAmount = Vector2.Zero;
 
@@ -160,6 +161,6 @@ public partial class Player : CharacterBody3D
         RotateObjectLocal(Vector3.Forward, _angularVelocity.Z); // then rotate about Z
 
         // angular friction
-        _angularVelocity = (_angularVelocity.LengthSquared() < 0.00001f) ? Vector3.Zero : 0.9f * _angularVelocity;
+        _angularVelocity = (_angularVelocity.LengthSquared() < 0.00001f) ? Vector3.Zero : 0.8f * _angularVelocity;
     }
 }
