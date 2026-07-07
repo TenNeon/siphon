@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ueqdd34l1o7y"]
+
+[ext_resource type="PackedScene" uid="uid://drxjexc0gpu1i" path="res://Models/Ship.glb" id="1_p1qrc"]
+
+[node name="Ship" unique_id=679566880 instance=ExtResource("1_p1qrc")]
+
+[node name="Ship" parent="." index="0" unique_id=1087491736]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+layers = 2
+
+[node name="Nose Camera" type="Camera3D" parent="Ship" index="0" unique_id=2027214091]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.7, 1.1802075e-07)
+cull_mask = 524285
+
+[node name="Docking Camera 1" type="Camera3D" parent="Ship" index="1" unique_id=467585989]
+transform = Transform3D(-1, 0, 8.742278e-08, 8.5112276e-08, -0.22838493, 0.973571, 1.9966043e-08, 0.973571, 0.22838493, 0, -0.47662014, 2.695815)
+cull_mask = 524287
+
+[node name="Docking Camera 2" type="Camera3D" parent="Ship" index="2" unique_id=78871377]
+transform = Transform3D(-1, 1.7229988e-15, 8.7422784e-08, 5.1578194e-08, -0.8074137, 0.5899858, 7.058635e-08, 0.5899857, 0.8074137, 0, -3.2624586, 0.23336205)
+cull_mask = 524287
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Ship/Docking Camera 2" index="0" unique_id=1262965251]
+transform = Transform3D(1, 0, 7.993606e-15, 0, 1, 0, 2.6645353e-14, 0, 1, 1.101256e-09, -0.014811277, 0.012597322)
+radius = 0.02
+
+[node name="Left Camera" type="Camera3D" parent="Ship" index="3" unique_id=1609059509]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -3, -3.5, 2.3)
+cull_mask = 524287
+
+[node name="Right Camera" type="Camera3D" parent="Ship" index="4" unique_id=1887791655]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 3, -3.5, 2.3)
+cull_mask = 524287

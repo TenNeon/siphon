@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ckl7omwdfig0j"]
+
+[ext_resource type="PackedScene" uid="uid://b0r2nq0oihdnd" path="res://Models/Pyramid-4.glb" id="1_aruk7"]
+[ext_resource type="Texture2D" uid="uid://bclltqmkl4xrg" path="res://Materials/dull-copper-bl/dull-copper_albedo.png" id="2_vrjbf"]
+[ext_resource type="Texture2D" uid="uid://b3d3grfvqsnlf" path="res://Materials/dull-copper-bl/dull-copper_ao.png" id="3_b5i6n"]
+[ext_resource type="Texture2D" uid="uid://dh7md7npum0l8" path="res://Materials/dull-copper-bl/dull-copper_metallic.png" id="4_sdxbq"]
+[ext_resource type="Texture2D" uid="uid://d31uh03phg8v6" path="res://Materials/dull-copper-bl/dull-copper_normal-ogl.png" id="5_wf4fo"]
+[ext_resource type="Texture2D" uid="uid://cmmebxp05ipte" path="res://Materials/dull-copper-bl/dull-copper_roughness.png" id="6_shavx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n6stf"]
+albedo_texture = ExtResource("2_vrjbf")
+metallic = 1.0
+metallic_texture = ExtResource("4_sdxbq")
+roughness_texture = ExtResource("6_shavx")
+normal_enabled = true
+normal_texture = ExtResource("5_wf4fo")
+ao_enabled = true
+ao_texture = ExtResource("3_b5i6n")
+
+[node name="Pyramid-4" unique_id=425833708 instance=ExtResource("1_aruk7")]
+
+[node name="Cone" parent="." index="0" unique_id=555124068]
+surface_material_override/0 = SubResource("StandardMaterial3D_n6stf")

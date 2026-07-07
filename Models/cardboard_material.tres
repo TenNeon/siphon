@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c8cjtiixvwxss"]
+
+[ext_resource type="Texture2D" uid="uid://b17wbwvp04emo" path="res://Materials/corrugated-cardboard-bl/corrugated-cardboard_albedo.png" id="1_dixt8"]
+[ext_resource type="Texture2D" uid="uid://ct665fktsfqc4" path="res://Materials/corrugated-cardboard-bl/corrugated-cardboard_ao.png" id="2_if4cj"]
+[ext_resource type="Texture2D" uid="uid://b7gv6ulcngm78" path="res://Materials/corrugated-cardboard-bl/corrugated-cardboard_height.png" id="3_if4cj"]
+[ext_resource type="Texture2D" uid="uid://ccmhelqvly3mp" path="res://Materials/corrugated-cardboard-bl/corrugated-cardboard_metallic.png" id="3_rbedv"]
+[ext_resource type="Texture2D" uid="uid://bh64qnc7m7o6p" path="res://Materials/corrugated-cardboard-bl/corrugated-cardboard_normal-ogl.png" id="4_2hh87"]
+[ext_resource type="Texture2D" uid="uid://bnboeeebalj6u" path="res://Materials/corrugated-cardboard-bl/corrugated-cardboard_roughness.png" id="5_4y1kc"]
+
+[resource]
+albedo_texture = ExtResource("1_dixt8")
+metallic = 1.0
+metallic_specular = 0.24
+metallic_texture = ExtResource("3_rbedv")
+roughness_texture = ExtResource("5_4y1kc")
+normal_texture = ExtResource("4_2hh87")
+ao_light_affect = 1.0
+ao_texture = ExtResource("2_if4cj")
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("3_if4cj")
+uv1_scale = Vector3(2, 1, 0)

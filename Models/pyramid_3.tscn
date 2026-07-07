@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bu1f1do4se3sy"]
+
+[ext_resource type="PackedScene" uid="uid://k1rduv14bo7p" path="res://Models/Pyramid-3.glb" id="1_ftu03"]
+[ext_resource type="Texture2D" uid="uid://uwgi4cw54gj3" path="res://Materials/sloppy-mortar-stone-wall-bl/sloppy-mortar-stone-wall_albedo.png" id="2_agpov"]
+[ext_resource type="Texture2D" uid="uid://bqbe2j3t3equl" path="res://Materials/sloppy-mortar-stone-wall-bl/sloppy-mortar-stone-wall_ao.png" id="3_g3pwr"]
+[ext_resource type="Texture2D" uid="uid://b6gelhavj7v4m" path="res://Materials/sloppy-mortar-stone-wall-bl/sloppy-mortar-stone-wall_height.png" id="4_r30hd"]
+[ext_resource type="Texture2D" uid="uid://bkid4mhi3oe20" path="res://Materials/sloppy-mortar-stone-wall-bl/sloppy-mortar-stone-wall_metallic.png" id="5_pivni"]
+[ext_resource type="Texture2D" uid="uid://bolv3hb2bg3l8" path="res://Materials/sloppy-mortar-stone-wall-bl/sloppy-mortar-stone-wall_normal-ogl.png" id="6_2wcso"]
+[ext_resource type="Texture2D" uid="uid://c8j6nn6pewn3h" path="res://Materials/sloppy-mortar-stone-wall-bl/sloppy-mortar-stone-wall_roughness.png" id="7_m2866"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fr1of"]
+albedo_texture = ExtResource("2_agpov")
+metallic = 1.0
+metallic_texture = ExtResource("5_pivni")
+roughness_texture = ExtResource("7_m2866")
+normal_enabled = true
+normal_texture = ExtResource("6_2wcso")
+ao_enabled = true
+ao_texture = ExtResource("3_g3pwr")
+heightmap_enabled = true
+heightmap_texture = ExtResource("4_r30hd")
+uv1_scale = Vector3(5, 5, 5)
+
+[node name="Pyramid-3" unique_id=700446434 instance=ExtResource("1_ftu03")]
+
+[node name="Pyramid" parent="." index="0" unique_id=1402531876]
+surface_material_override/0 = SubResource("StandardMaterial3D_fr1of")

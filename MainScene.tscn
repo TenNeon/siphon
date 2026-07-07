@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://urvvjtob24gv"]
+
+[ext_resource type="Material" uid="uid://ckeipd3576p2s" path="res://Models/clean_concrete_material.tres" id="1_3mqji"]
+[ext_resource type="PackedScene" uid="uid://dnjj18nr65jxh" path="res://Models/Box-111.glb" id="1_3slyh"]
+[ext_resource type="PackedScene" uid="uid://dc8626w07d5g0" path="res://Nodes/player.tscn" id="6_5crlr"]
+[ext_resource type="Script" uid="uid://bo1wypq51s6ek" path="res://Nodes/Player.cs" id="7_hbc2u"]
+[ext_resource type="PackedScene" uid="uid://bh7v32m2pl68i" path="res://Models/Container-444.glb" id="21_1ms6g"]
+[ext_resource type="Script" uid="uid://bylcac6vfgj5f" path="res://BoxFactory.cs" id="23_h86nx"]
+[ext_resource type="Material" uid="uid://c8cjtiixvwxss" path="res://Models/cardboard_material.tres" id="24_h86nx"]
+
+[sub_resource type="Environment" id="Environment_1305s"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_3mqji"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a814b"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Root" type="Node3D" unique_id=1130296760]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2101213780]
+transform = Transform3D(0.8671924, -0.087327965, -0.49025613, 0.49287328, 0.009981602, 0.8700439, -0.07108559, -0.9961296, 0.05169764, 0, 14, 13)
+shadow_enabled = true
+
+[node name="Environment" type="Node" parent="." unique_id=1388658019]
+
+[node name="Ring" type="Node" parent="Environment" unique_id=979009735]
+
+[node name="CSGTorus3D_XZ" type="CSGTorus3D" parent="Environment/Ring" unique_id=1841261356]
+visible = false
+inner_radius = 45.0
+outer_radius = 50.0
+sides = 40
+ring_sides = 8
+
+[node name="CSGTorus3D2_YZ" type="CSGTorus3D" parent="Environment/Ring" unique_id=1717446181]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+inner_radius = 45.0
+outer_radius = 50.0
+sides = 40
+ring_sides = 8
+
+[node name="CSGTorus3D2_XY" type="CSGTorus3D" parent="Environment/Ring" unique_id=246614374]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+visible = false
+inner_radius = 45.0
+outer_radius = 50.0
+sides = 40
+ring_sides = 8
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=270060302]
+environment = SubResource("Environment_1305s")
+camera_attributes = SubResource("CameraAttributesPractical_3mqji")
+
+[node name="Scale Ref" type="CSGCylinder3D" parent="Environment" unique_id=1433222097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 7.5)
+
+[node name="Container-444" parent="Environment" unique_id=353068509 instance=ExtResource("21_1ms6g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 10.5)
+
+[node name="Container-445" parent="Environment" unique_id=665240935 instance=ExtResource("21_1ms6g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 10.5)
+
+[node name="Container-446" parent="Environment" unique_id=1448977231 instance=ExtResource("21_1ms6g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 10.5)
+
+[node name="Fake Floor" type="CSGBox3D" parent="Environment" unique_id=1557427653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+cast_shadow = 0
+use_collision = true
+size = Vector3(100, 1, 100)
+material = ExtResource("1_3mqji")
+
+[node name="Box-111" parent="Environment" unique_id=1005723178 instance=ExtResource("1_3slyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.304878, 3.785817, 7.348)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="Environment/Box-111" unique_id=852990504]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Box-111/RigidBody3D" unique_id=1054387785]
+shape = SubResource("BoxShape3D_a814b")
+
+[node name="Notes" type="Node" parent="." unique_id=228923589]
+
+[node name="Observers" type="CSGCylinder3D" parent="Notes" unique_id=1611342832]
+editor_description = "Observers peer out into the world and predict when objects will come near the ring."
+transform = Transform3D(0.7087612, 0.6234702, -0.3300642, 0.22684444, 0.24160394, 0.9434876, 0.6679813, -0.74358076, 0.02980876, 30.891054, 2.8692808, -36.943455)
+
+[node name="Label3D" type="Label3D" parent="Notes/Observers" unique_id=703989545]
+transform = Transform3D(0.9725367, 0.2268446, 0.052098244, -0.0043725073, 0.24160407, -0.9703653, -0.23270932, 0.9434879, 0.23596065, 0.8317833, -0.21929932, 0.47504997)
+pixel_size = 0.002
+billboard = 1
+no_depth_test = true
+fixed_size = true
+text = "Observer"
+
+[node name="Tugs" type="CSGCylinder3D" parent="Notes" unique_id=1727160414]
+editor_description = "Tugs can be attached to objects to move them"
+transform = Transform3D(0.7087612, 0.6234702, -0.3300642, 0.22684444, 0.24160394, 0.9434876, 0.6679813, -0.74358076, 0.02980876, 26.678055, 7.335626, -38.822567)
+
+[node name="Label3D" type="Label3D" parent="Notes/Tugs" unique_id=619993397]
+transform = Transform3D(0.9725367, 0.2268446, 0.052098244, -0.0043725073, 0.24160407, -0.9703653, -0.23270932, 0.9434879, 0.23596065, 0.8317833, -0.21929932, 0.47504997)
+pixel_size = 0.002
+billboard = 1
+no_depth_test = true
+fixed_size = true
+text = "Tug"
+
+[node name="BoxFactory" type="Node" parent="." unique_id=1320636034]
+script = ExtResource("23_h86nx")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=197002145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.9418988)
+size = Vector3(2, 2, 2)
+material = ExtResource("24_h86nx")
+
+[node name="Player" parent="." unique_id=524947499 instance=ExtResource("6_5crlr")]
+transform = Transform3D(-1, -7.9496424e-08, 1.2837465e-07, 0, 0.8501869, 0.52648103, -1.509958e-07, 0.52648103, -0.8501869, 1.2851148e-06, 10.273095, -14.7)
+script = ExtResource("7_hbc2u")
+
+[node name="Camera Pivot" type="Marker3D" parent="." unique_id=2128813862]
+transform = Transform3D(1, 0, 0, 0, 0.5681741, -0.82290834, 0, 0.82290834, 0.5681741, 0, 17.800001, -24.9)
+
+[node name="Camera3D" type="Camera3D" parent="Camera Pivot" unique_id=293554329]
+transform = Transform3D(-1, 2.1443974e-08, 8.475199e-08, 0, 0.96944964, -0.2452905, -8.742278e-08, -0.24529047, -0.96944976, 0, 0, 0)
+size = 20.0
+
+[editable path="Player"]
+[editable path="Player/Pivot/Ship"]

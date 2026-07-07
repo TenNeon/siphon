@@ -1,0 +1,59 @@
+Siphon
+
+Siphon is a game where you manage a warehouse of spaceship parts.
+
+Siphon is a 3D game that takes place in a zero-g environment. It is played from first or third person from the point of view of a player-controlled vehicle. The player can operate different kinds of vehicles, which perform different tasks within the warehouse.
+
+The main gameplay loop consists of:
+ 1. receiving whole ships, already disassembled, but unsorted
+ 2. sorting and storing their parts
+ 3. taking and picking orders for parts
+
+Potential expansions:
+ 1. receiving whole ships and actually disassembling them
+ 2. taking orders for whole ships and actually assembling them
+
+The game will have career and sandbox modes, differentiated by time and money constraints.	
+
+Siphon does not aim to simulate real-world physics, but does take real physics as a starting assumption. 
+Part of what it does aim to do is take some concepts from real warehouses under gravity, and apply them to a zero-g situation, when those concepts are interesting. 
+
+One of those concepts is inertia. Items placed into certain kinds of containers, or which are manipulated by certain kinds of vehicles, experience different inertia than physically makes sense. This is to simulate the idea of items moving more easily when on a wheeled cart or pallet jack than they would when pushed or held directly, due to the removal of the majority of friction. In a zero-g environment, the relevant friction doesn't exist, so we re-add it to keep its removal relevant. This may be explained in-universe by the warehouse requiring an "artificial friction zone" for safety purposes.
+
+Items
+	The parts, which will be referred to as "items" have different physical properties relevant to their sorting and storage. Such as:
+	 1. Physical dimensions: length, width, depth
+	 2. Density
+	Explicitly not included are:
+	 1. Unusual centers of mass
+	 2. Electrical or magnetic interactions
+	 3. Hazardous behavior such as flammability or explosives
+	 4. Collision other than boxes
+	 5. Deformation or damage
+	 6. Unusual bounciness
+	
+	Items may have non-physical properties that can be used in sorting and storing them, but which don't have a physical component. 
+	These will be like tags, and can be anything.
+	
+Containers
+	The player has access to various containers for items. Containers are objects such that items are "inside" them, and interactions occur with the container rather than with the contents.
+	In general, containers have their own physical dimensions, and cannot contain volumes of items larger than the container itself.
+	
+Vehicles
+	The player has access to various vehicles for performing tasks. The player has no physical form themselves, and exists by operating vehicles.
+	Vehicles differ by their power, i.e. the force they can apply to locomotion, and by the way they interface with items.
+	They have such things as:
+	 1. Attachment points
+	 2. Built-in containers
+	 3. Extension and manipulation tools, such as for anchoring to bays and inserting/extracting items from bays.
+	 4. Friction zone exclusion tools, which override the warehouse's friction zone. These are analogous to wheels in a real-world vehicle.
+	 
+Warehouse structures
+	The warehouse has structures which can attach to one another and which are themselves containers
+	 
+Game Scale
+	The game has on the order of 1000 kinds of items, but is to support more, on the order of millions.
+	A warehouse in late-game is able to performantly contain many thousands of items inside containers.
+	A warehouse in late-game is able to performantly contain many hundreds of objects, including items, containers, warehouse structures, and vehicles
+	Siphon is single-player.
+	

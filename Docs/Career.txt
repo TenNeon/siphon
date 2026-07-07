@@ -1,0 +1,57 @@
+Career
+
+Career mode adds structured "gamey stuff" to the sandbox experience.
+
+Progression
+	Career mode starts with an empty warehouse and the most basic vehicle, analogous to an unassisted person.
+	The player is offered orders which they are qualified for, i.e. which they can afford to buy and which only require vehicles the player has access to.
+	The player is also shown orders which they don't qualify for, but which they may be able to with some progression.
+	Intake orders will not exceed the player's volume budget, which may be as high as the warehouse's current unoccupied volume, but which will typically be set lower for practical purposes.
+	Delivery orders will only ever include items that are already in the warehouse, or which will be delivered to the warehouse as a result of taking the order.
+	The player can upgrade the warehouse by purchasing warehouse structures. These are delivered to the warehouse and must be installed.
+	The player can purchase new vehicles, which are delivered to the warehouse.
+	The player can purchase containers, which are delivered to the warehouse. Some orders may also come with "free" containers.
+	The player can sell items, warehouse structures, vehicles, and containers by creating and delivering a "sell order" for those objects. Selling items in this way will always be at a price well below its normal value.
+	The player can trash items, which they will only ever pay for.
+	
+	The player spends money by:
+	 1. purchasing orders
+	 2. upgrading the warehouse
+	 3. paying for the upkeep of the artificial friction zone
+	 4. paying for time delivery and receiving vehicles spend docked
+	 5. paying for the removal of trash
+	
+	The player makes money by delivering orders
+	
+	Delivery Quality
+	When the player delivers an order, the order is graded based on how well it matches what was requested:
+	 1. Missing items greatly hurt the grade
+	 2. Extra asked-for items slightly improve the grade
+	 3. Extra not-asked-for items hurt the grade
+	 4. Delivering early slightly improves the grade
+	 5. Delivering late hurts the grade
+	 
+	In addition to affecting the grade, late delivery, wrong items, and missing items can invite associated fees.
+	
+	Delivery grade affects the player's reputation, which affects the quality of prices of offered delivery orders.
+	At low reputation, orders:
+	 1. May have high fees for normal prices. "do better to improve your reputation"
+	 2. May have low fees for low prices. "we expect sloppy work"
+	At high reputation, orders:
+	 1. May have relaxed fees along particular dimensions, like longer deadlines. "take as long as you need to get the order right" "get us as many of item #4021 as possible as fast as possible"
+	 2. May have favorable prices for normal fees. "we expect excellent work"
+	 3. May be "special deliveries" which wouldn't normally be offered. These may be orders for very small or large item counts, orders with a large variety of items, orders for items that are not in inventory, etc. 
+	
+End-game
+	The "campaign" ends when the player achieves a specific set of goals, something like:
+	 1. The warehouse is expanded to maximum capacity
+	 2. The warehouse contains at least 10,000 items
+	 3. The mass of the contained items is at least 1,000,000 tons
+	 4. The value of the contained items is at least $100,000,000
+	 5. The player has made a profit of $500,000 over the last hour
+	 
+	At this point, the player can "sell" their operation, ending the campaign. Roll credits, etc.
+	
+	After the campaign, the player can continue in a career-sandbox mode, where they can continue to accumulate money or whatever.
+	
+	

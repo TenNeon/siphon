@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dc8626w07d5g0"]
+
+[ext_resource type="PackedScene" uid="uid://ueqdd34l1o7y" path="res://Nodes/ship.tscn" id="1_aoxlc"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qlfej"]
+height = 6.0394897
+radius = 1.3461914
+
+[node name="Player" type="CharacterBody3D" unique_id=524947499]
+motion_mode = 1
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1998666683]
+
+[node name="Ship" parent="Pivot" unique_id=679566880 instance=ExtResource("1_aoxlc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1924416708]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.14528418, 0)
+shape = SubResource("CylinderShape3D_qlfej")
